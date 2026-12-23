@@ -42,7 +42,7 @@
                 box-sizing: border-box;
                 align-items: center;
                 justify-content: center;
-                gap: 2rem;
+                gap: 0.5rem;
                 min-height: 100vh;
             }
             .cnt {
@@ -115,7 +115,7 @@
                 flex-direction: column;
                 box-sizing: border-box;
                 justify-content: center;
-                gap: 3rem;
+                gap: 1rem;
                 align-items: center;
                 /*height: auto;*/
                 border: 0.02rem solid rgb(109, 102, 125);
@@ -149,27 +149,11 @@
                 z-index: 100000;  
                 background-color: rgb(31, 28, 28);
             }
-           
-            .intro__info__name {
-                display: flex;
-                flex-direction: column;
-                gap: 0.1rem;
-                line-height: 1.8rem;
-                box-sizing: border-box;
-                font-weight: 900;
-                font-size: 1.4rem;
-                color: white;
-                padding: 0.3rem;
-                text-overflow: ellipsis;
-                text-align: center;
-                overflow: hidden;
-                margin-bottom: 1.1rem;
-            }
+        
             .intro__info__desc {
                 box-sizing: border-box;
                 font-size: 0.9rem;
                 text-overflow: ellipsis;
-                line-height: 1.6;
                 overflow-y: hidden;
             }
             .intro__pic__img {
@@ -211,19 +195,18 @@
                 display: flex;
                 flex-direction: column;
                 box-sizing: border-box;
-                padding-top: 2rem;
-                padding-bottom: 2rem;
+                padding-top: 1.5rem;
+                padding-bottom: 1.5rem;
             }
             .edu__item, .prj__item, .exp__item {
                 display: flex;
                 flex-direction: column;
-                justify-content: center;
                 line-height: 1.5rem;
                 padding-left: 1.5rem;
                 padding-right: 1rem;
                 padding-bottom: 0.5rem;
-                padding-top: 1rem;
-                font-size: 0.9rem;
+                padding-top: 1.5rem;
+                font-size: 1rem;
                 box-sizing: border-box;
                 border-width: 0.05rem;
                 border-color: whitesmoke;
@@ -242,17 +225,23 @@
                 border-radius: 1rem;
                 box-shadow: 0.25rem 0.25rem 0.25rem rgb(0, 0, 0);
             }
+            .edu__p, .prj__p, .skl__p, .cnt__p, .exp__p, .edu__item__course,
+            .prj__item__tle, .exp__item__job {
+                font-family: "Alumni Sans", sans-serif;
+                font-optical-sizing: auto;
+                font-weight: 400;
+                font-style: normal;
+                font-size: 2.5rem;
+                letter-spacing: 0.1rem;
+            }
             .edu__item__course, .prj__item__tle, .exp__item__job {
-                padding-bottom: 0.5rem;
-                font-size: 0.8rem;
+                font-size: 1.5rem;
+                font-weight: 250;
                 display: flex;
                 box-sizing: border-box;
                 color: whitesmoke;
-                font-size: 20px;
             }
-            .edu__p, .prj__p, .skl__p, .cnt__p, .exp__p,
-            .intro__info__name, .edu__item__course,
-            .prj__item__tle, .exp__item__job {
+            .intro__info__name {
                 font-family: "Alumni Sans", sans-serif;
                 font-optical-sizing: auto;
                 font-weight: 100;
@@ -265,7 +254,6 @@
                 display: flex;
                 box-sizing: border-box;
                 color: whitesmoke;
-                font-size: 1.5rem;
             }
             .edu__item__school, .prj__item__blog, .exp__item__company {
                 display: flex;
@@ -274,6 +262,20 @@
             }
             .edu__item__view, .exp__item__view {
                 font-size: 0.9rem;
+            }
+            .intro__info__name {
+                display: flex;
+                flex-direction: column;
+                gap: 0.1rem;
+                line-height: 1.8rem;
+                box-sizing: border-box;
+                font-size: 4rem;
+                color: white;
+                padding: 0.3rem;
+                text-overflow: ellipsis;
+                text-align: center;
+                overflow: hidden;
+                margin-bottom: 1.1rem;
             }
             .prj {
                 line-height: 1.5rem;
@@ -482,6 +484,9 @@
                 }
                 .edu__item__course, .prj__item__tle, .exp__item__job {
                     font-size: 2rem;
+                }
+                .intro__info__name {
+                    font-size: 4rem;
                 }
             }
             .intro__particle {
