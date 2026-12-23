@@ -937,11 +937,14 @@ design, and data structures.
                 skill.x += (targetX - skill.x) * 0.035;
                 skill.y += (targetY - skill.y) * 0.035;
 
-                const minimumX = Math.max(16, skill.anchorX - (boundsWidth < 480 ? 35 : 90));
-                const maximumX = Math.min(boundsWidth - width - 16, skill.anchorX + (boundsWidth < 480 ? 35 : 90) - width);
+                const containerPadding = 16;
+                const minimumX = containerPadding;
+                const maximumX = boundsWidth - width - containerPadding;
+                const minimumY = 120;
+                const maximumY = skillsContainer.clientHeight - height - containerPadding;
 
                 skill.x = Math.max(minimumX, Math.min(skill.x, maximumX));
-                skill.y = Math.max(120, Math.min(skill.y, skillsContainer.clientHeight - height - 24));
+                skill.y = Math.max(minimumY, Math.min(skill.y, maximumY));
 
                 skill.element.style.setProperty('--x', `${skill.x}px`);
                 skill.element.style.setProperty('--y', `${skill.y}px`);
