@@ -302,7 +302,7 @@
                 flex-direction: row;
                 gap: 0.7rem;
                 transition: gap 1s;
-                transition-delay: 0.5s;
+                transition-delay: 0.2s;
             }
             .prj__item__logo__img {
                 border-radius: 0.5rem;
@@ -729,14 +729,17 @@
                 }
             });
         });
-        observeval.observe(document.querySelector('.val__vals'));
+        const valuesElement = document.querySelector('.val__vals');
+        if (valuesElement) {
+            observeval.observe(valuesElement);
+        }
 
         const observelogo = new IntersectionObserver(entries => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.style.gap = "0.7rem";
                 } else {
-                    entry.target.style.gap = "1rem";
+                    entry.target.style.gap = "2rem";
                 }
             });
         });
@@ -761,8 +764,8 @@
 
         const nameEl = document.querySelector('.intro__info__name');
         const descEl = document.querySelector('.intro__info__desc');
-        const nameText = "My name is Amarachi Uvere";
-        const descText = "I am a Software Engineer and Full-Stack Web Developer with a specialisation in Back-End Web Development";
+        const nameText = "Amarachi Uvere";
+        const descText = "Software Engineer";
 
         typeWriterEffect(nameEl, nameText, 40, () => {
             setTimeout(() => {
