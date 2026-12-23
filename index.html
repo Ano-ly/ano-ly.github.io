@@ -342,6 +342,100 @@
                 background-color: rgb(38, 35, 35);
                 width: max-content;
             }
+            .skl {
+                position: relative;
+                overflow: hidden;
+            }
+
+            .skl__lang {
+                position: relative;
+                width: max-content;
+                padding: 0.5rem 0.8rem;
+                border-radius: 0.3rem;
+                background-color: rgb(38, 35, 35);
+                color: whitesmoke;
+
+                --drift-x: 8px;
+                --drift-y: -10px;
+                --duration: 4s;
+                --delay: 0s;
+
+                animation:
+                    skill-breathe var(--duration) ease-in-out var(--delay) infinite;
+                will-change: transform;
+            }
+
+            .skl__lang:nth-child(3n) {
+                --drift-x: -10px;
+                --drift-y: 7px;
+                --duration: 5s;
+                --delay: -1.2s;
+            }
+
+            .skl__lang:nth-child(3n + 1) {
+                --drift-x: 12px;
+                --drift-y: -5px;
+                --duration: 3.5s;
+                --delay: -2s;
+            }
+
+            .skl__lang:nth-child(3n + 2) {
+                --drift-x: -6px;
+                --drift-y: 12px;
+                --duration: 4.5s;
+                --delay: -0.7s;
+            }
+
+            @keyframes skill-breathe {
+                0%, 100% {
+                    transform: translate(0, 0) scale(1);
+                }
+
+                25% {
+                    transform:
+                        translate(var(--drift-x), calc(var(--drift-y) * -0.5))
+                        scale(1.03);
+                }
+
+                50% {
+                    transform:
+                        translate(calc(var(--drift-x) * -0.5), var(--drift-y))
+                        scale(1.06);
+                }
+
+                75% {
+                    transform:
+                        translate(calc(var(--drift-x) * -0.25), calc(var(--drift-y) * 0.5))
+                        scale(1.02);
+                }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .skl__lang {
+                    animation: none;
+                }
+            }   
+            .skl__lang {
+                --mouse-x: 0px;
+                --mouse-y: 0px;
+                transform: translate(var(--mouse-x), var(--mouse-y));
+            }
+
+            @keyframes skill-breathe {
+                0%, 100% {
+                    transform: translate(
+                        calc(var(--drift-x) + var(--mouse-x)),
+                        calc(var(--drift-y) + var(--mouse-y))
+                    ) scale(1);
+                }
+
+                50% {
+                    transform: translate(
+                        calc(var(--drift-x) * -0.5 + var(--mouse-x)),
+                        calc(var(--drift-y) + var(--mouse-y))
+                    ) scale(1.06);
+                }
+            }      
             .val {
                 display: flex;
                 flex-direction: column;
