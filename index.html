@@ -852,8 +852,8 @@ design, and data structures.
             const frameScale = Math.min((time - lastFrameTime) / 16.667, 2);
             lastFrameTime = time;
 
-            cursorX += (targetCursorX - cursorX) * 0.035 * frameScale;
-            cursorY += (targetCursorY - cursorY) * 0.035 * frameScale;
+            cursorX += (targetCursorX - cursorX) * 0.06 * frameScale;
+            cursorY += (targetCursorY - cursorY) * 0.06 * frameScale;
 
             for (const skill of skills) {
                 const width = skill.element.offsetWidth;
@@ -868,13 +868,13 @@ design, and data structures.
 
                     if (distance < 150) {
                         const force = (150 - distance) / 150;
-                        skill.vx += (dx / distance) * force * 0.055 * frameScale;
-                        skill.vy += (dy / distance) * force * 0.055 * frameScale;
+                        skill.vx += (dx / distance) * force * 0.3 * frameScale;
+                        skill.vy += (dy / distance) * force * 0.3 * frameScale;
                     }
                 }
 
-                skill.vx += Math.cos(time * 0.00018 + skill.phase) * 0.0008 * frameScale;
-                skill.vy += Math.sin(time * 0.00022 + skill.phase) * 0.0008 * frameScale;
+                skill.vx += Math.cos(time * 0.00018 + skill.phase) * 0.001 * frameScale;
+                skill.vy += Math.sin(time * 0.00022 + skill.phase) * 0.001 * frameScale;
 
                 const damping = Math.pow(0.985, frameScale);
                 skill.vx *= damping;
@@ -888,8 +888,8 @@ design, and data structures.
 
                 const leftBoundary = 20;
                 const rightBoundary = boundsWidth - width - 20;
-                const topBoundary = 75;
-                const bottomBoundary = boundsHeight - height - 20;
+                const topBoundary = 150;
+                const bottomBoundary = boundsHeight - height - 50;
 
                 if (skill.x < leftBoundary) {
                     skill.vx += (leftBoundary - skill.x) * 0.08;
