@@ -59,6 +59,7 @@
                 min-height: 100vh;
             }
             .cnt {
+                text-align: center;
                 display: flex;
                 flex-direction: column;
                 align-items: center;
@@ -171,8 +172,9 @@
         
             .intro__info__desc {
                 box-sizing: border-box;
+                line-height: 1.7;
                 min-height: 1.8rem;
-                font-size: 1.5rem;
+                font-size: 1.2rem;
                 text-overflow: ellipsis;
                 overflow-y: hidden;
             }
@@ -197,7 +199,6 @@
                 border-radius: 0.5rem;
             }
             .edu, .exp, .prj {
-                text-indent: 1rem;
                 display: flex;
                 gap: 1.8rem;
                 flex-direction: column;
@@ -284,7 +285,7 @@
                 font-optical-sizing: auto;
                 font-weight: 600;
                 font-style: normal;
-                font-size: 2.5rem;
+                font-size: 2rem;
                 letter-spacing: 0.02rem;
             }
             .edu__item__course, .prj__item__tle, .exp__item__job {
@@ -306,12 +307,12 @@
             .edu__p, .prj__p, .skl__p, .cnt__p, .exp__p {
                 font-family: "Bricolage Grotesque", sans-serif;
                 font-optical-sizing: auto;
-            }
-
-            .edu__p, .prj__p, .skl__p, .cnt__p, .exp__p {
                 display: flex;
                 box-sizing: border-box;
                 color: whitesmoke;
+            }
+             .edu__p, .prj__p, .skl__p, .exp__p {
+                padding-left: 1.5rem;
             }
             .edu__item__school, .prj__item__blog, .exp__item__company {
                 display: flex;
@@ -397,7 +398,6 @@
                 top: 3rem;
                 left: 3rem;
                 z-index: 2;
-                margin: 0;
             }
 
             .skl__lang {
@@ -608,7 +608,6 @@
                 }
                 .edu__p, .prj__p, .skl__p, .cnt__p, .exp__p {
                     font-size: 3rem;
-                    margin-left: 2rem;
                 }
                 .edu__item__course, .prj__item__tle, .exp__item__job {
                     font-size: 2rem;
@@ -692,7 +691,7 @@
             </div>
             -->
             <div class="exp">
-                <p class="exp__p">Here are some companies I've worked with:</p>
+                <p class="exp__p">Some companies I've worked with:</p>
                 <div class="exp__item">
                     <p class="exp__item__job">Software Engineer (Backend)</p>
                     <p class="exp__item__company"><a href="https://app.risevest.com/">Rise</a></p>
@@ -730,7 +729,7 @@ design, and data structures.
                 </div>
             </div>
             <div class="prj">
-                <p class="prj__p">Check out projects I've built:</p>
+                <p class="prj__p">Projects I've built:</p>
                 <div class="prj__item">
                     <p class="prj__item__tle">Rise Classroom</p>
                     A multi-tenant e-learning platform that brings classes, learning materials, assignments and progress together in one connected space built for educators and learners.
