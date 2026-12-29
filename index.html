@@ -30,7 +30,7 @@
                 text-underline-offset: 0.3em;
             }
 
-            a[href^="http"]:not(.contact__link)::after {
+            a:not(.contact__link)::after {
                 content: "↗";
                 display: inline-block;
                 margin-left: 0.25em;
@@ -73,9 +73,11 @@
                 background-color: rgb(255, 255, 255, 0.1);
                 box-shadow: inset 0.125rem 0.125rem 2rem rgba(241, 241, 235, 0.2);
                 font-size: 1rem;
-                color: antiquewhite;
+                color: white;
                 padding: 1rem;
                 width: 100%;
+                gap: 0.5rem;
+                line-height: 0.2rem;
                 padding-top: 1rem;
             }
             .contact {
@@ -94,28 +96,32 @@
                 overflow-y: hidden;
                 transition: padding 1s;
             }
+            .contact > p {
+                font-size: 1.5rem;
+                color: white;
+            }
             a.contact__link {
                 display: block;
                 width: 100%;
             }
             .contact > div {
                 box-sizing: border-box;
-                background-color: rgb(39, 9, 68);
+                background-color: rgb(215, 204, 225);
                 border-radius: 0.5rem;
                 align-content: center;
                 padding: 0.2rem;
             }
             .contact > div:hover, .contact > a:hover {
                 box-sizing: border-box;
-                background-color: rgb(50, 11, 87);
-                border-style: groove;
-                border-width: 0.07rem;
+                background-color: rgb(169, 125, 211);
+                /* border-style: groove;
+                border-width: 0.07rem; */
                 border-color: mediumpurple;
             }
             .contact__icon {
                 box-sizing: border-box;
                 width: 2rem;
-                border: 1px solid rgb(128, 110, 110);
+                /* border: 1px solid rgb(128, 110, 110); */
                 border-radius: 0.3rem;
             }
     
@@ -172,16 +178,17 @@
             .intro__info__desc {
                 box-sizing: border-box;
                 min-height: 1.8rem;
-                font-size: 1.2rem;
+                font-size: 1.5rem;
                 text-overflow: ellipsis;
                 overflow-y: hidden;
             }
             .intro__pic__img {
                 box-sizing: border-box;
-                width: 16rem;
-                height: 16rem;
+                width: 18rem;
+                height: 18rem;
                 max-width: 100%;
                 object-fit: cover;
+                object-position: 0px -35px;
                 border: 0;
                 border-radius: 50%;
                 box-shadow: none;
@@ -277,6 +284,11 @@
                 width: 12rem;
                 border-radius: 1rem;
                 box-shadow: 0.25rem 0.25rem 0.25rem rgb(0, 0, 0);
+            }
+            .edu__item__cert__img {
+                width: 20rem;
+                border-radius: 1rem;
+                border: 0.3rem solid rgb(255, 255, 255);
             }
             .edu__p, .prj__p, .skl__p, .cnt__p, .exp__p, .edu__item__course,
             .prj__item__tle, .exp__item__job {
@@ -510,7 +522,7 @@
             @media only screen and not (max-width: 767px) {
                 .cnt {
                     width: 100%;
-                    font-size: 0.8rem;
+                    font-size: 1rem;
                 } 
                 .skl__p {
                     top: 4rem;
@@ -535,6 +547,9 @@
                 }
                 .intro__info__name {
                     min-height: 4.5rem;
+                }
+                .intro__info__desc {
+                    font-size: 2rem;
                 }
                 .intro__pic {
                     flex: 1 1 50%;
@@ -579,6 +594,9 @@
                 .edu__item__course, .prj__item__tle, .exp__item__job {
                     font-size: 2rem;
                 }
+                .edu__item__cert__img {
+                    width: 30rem;
+                }
                 .intro__info__name {
                     font-size: 4rem;
                 }
@@ -590,6 +608,27 @@
                     border-radius: 0.15rem;
                     pointer-events: none;
                 }
+                .prj__item__role {
+                    padding-top: 1rem;
+                    font-size: 1rem;
+                    color: rgb(185, 120, 246);
+                }
+                .prj__item__git {
+                    font-size: 1rem;
+                }
+                .prj__item__logo__img {
+                    border-radius: 0.5rem;
+                    width: 2rem;
+                    height: 2rem;
+                }
+                .prj__item__logo {
+                    padding-top: 0.4rem;
+                    padding-bottom: 0.4rem;
+                    display: flex;
+                    flex-direction: row;
+                    gap: 1rem;
+                }
+                
             }
             .intro__particle {
                 position: absolute;
@@ -701,7 +740,7 @@ design, and data structures.
                         <img src="motokoicon.jpg" class="prj__item__logo__img">
                         <img src="icpicon.jpg" class="prj__item__logo__img">
                     </div>
-                    <div class="prj__item__role"><a href="https://wchl25.worldcomputer.com/">WCHL Hackathon</a> <br/>Role: Backend Developer</div>
+                    <div class="prj__item__role">Role: Backend Developer<br/><a href="https://wchl25.worldcomputer.com/">WCHL Hackathon</a> </div>
                     <div class="prj__item__git">
                         <a href="https://github.com/JohnBenJB/Cafe">Github Repo</a>
                     </div>
@@ -851,19 +890,19 @@ design, and data structures.
                 <div class="skl__lang">Java</div>
                 <div class="skl__lang">NodeJS</div>
             </div>
-            <div class="contact">
-                <div class="contact__lkd">
-                    <a class="contact__link" href="https://www.linkedin.com/in/amarachiuvere"><img src="LinkedIcon.png" class="contact__icon"></a>
-                </div>
-                <div class="contact__twt">
-                    <a class="contact__link" href="https://x.com/4mie23"><img src="Xicon.png" class="contact__icon"></a>
-                </div>
-                <div class="contact__git">
-                    <a class="contact__link" href="https://github.com/Ano-ly"><img src="giticon.png" class="contact__icon"></a>
-                </div>
-            </div>
             <div class="cnt">
                 <p class="cnt__p">Contact me</p>
+                <div class="contact">
+                    <div class="contact__lkd">
+                        <a class="contact__link" href="https://www.linkedin.com/in/amarachiuvere"><img src="LinkedIcon.png" class="contact__icon"></a>
+                    </div>
+                    <div class="contact__twt">
+                        <a class="contact__link" href="https://x.com/4mie23"><img src="Xicon.png" class="contact__icon"></a>
+                    </div>
+                    <div class="contact__git">
+                        <a class="contact__link" href="https://github.com/Ano-ly"><img src="giticon.png" class="contact__icon"></a>
+                    </div>
+                </div>
                 <p>Email: <a href="mailto:amarachiuvere@gmail.com">amarachiuvere@gmail.com</a></p>
                 <p>Phone Number: +234 902 189 6581</p>
             </div>
@@ -926,7 +965,7 @@ design, and data structures.
             const getSkillBounds = skill => {
                 const containerRect = skillsContainer.getBoundingClientRect();
                 const titleRect = skillsContainer.querySelector('.skl__p').getBoundingClientRect();
-                const padding = 16;
+                const padding = 40;
 
                 return {
                     minX: padding,
@@ -982,7 +1021,58 @@ design, and data structures.
                     placedSkills.push(skill);
                 }
 
+                resolveSkillOverlaps();
                 skillsPositioned = true;
+            };
+
+            const resolveSkillOverlaps = () => {
+                for (let pass = 0; pass < 6; pass++) {
+                    for (let firstIndex = 0; firstIndex < skills.length; firstIndex++) {
+                        const first = skills[firstIndex];
+                        const firstWidth = first.element.offsetWidth;
+                        const firstHeight = first.element.offsetHeight;
+                        const firstRadius = Math.max(firstWidth, firstHeight) / 2;
+
+                        for (let secondIndex = firstIndex + 1; secondIndex < skills.length; secondIndex++) {
+                            const second = skills[secondIndex];
+                            const secondWidth = second.element.offsetWidth;
+                            const secondHeight = second.element.offsetHeight;
+                            const secondRadius = Math.max(secondWidth, secondHeight) / 2;
+                            const firstCenterX = first.x + firstWidth / 2;
+                            const firstCenterY = first.y + firstHeight / 2;
+                            const secondCenterX = second.x + secondWidth / 2;
+                            const secondCenterY = second.y + secondHeight / 2;
+                            let dx = secondCenterX - firstCenterX;
+                            let dy = secondCenterY - firstCenterY;
+                            let distance = Math.hypot(dx, dy);
+                            const minimumDistance = firstRadius + secondRadius + 6;
+
+                            if (distance >= minimumDistance) continue;
+
+                            if (distance === 0) {
+                                const angle = first.phase - second.phase;
+                                dx = Math.cos(angle);
+                                dy = Math.sin(angle);
+                                distance = 1;
+                            }
+
+                            const directionX = dx / distance;
+                            const directionY = dy / distance;
+                            const separation = (minimumDistance - distance) / 2 + 0.1;
+                            first.x -= directionX * separation;
+                            first.y -= directionY * separation;
+                            second.x += directionX * separation;
+                            second.y += directionY * separation;
+
+                            const firstBounds = getSkillBounds(first);
+                            const secondBounds = getSkillBounds(second);
+                            first.x = Math.max(firstBounds.minX, Math.min(first.x, firstBounds.maxX));
+                            first.y = Math.max(firstBounds.minY, Math.min(first.y, firstBounds.maxY));
+                            second.x = Math.max(secondBounds.minX, Math.min(second.x, secondBounds.maxX));
+                            second.y = Math.max(secondBounds.minY, Math.min(second.y, secondBounds.maxY));
+                        }
+                    }
+                }
             };
 
             positionSkills();
@@ -1073,6 +1163,10 @@ design, and data structures.
                         skill.vy = -Math.abs(skill.vy) * 0.55;
                     }
 
+                });
+
+                resolveSkillOverlaps();
+                skills.forEach(skill => {
                     skill.element.style.setProperty('--x', `${skill.x}px`);
                     skill.element.style.setProperty('--y', `${skill.y}px`);
                 });
