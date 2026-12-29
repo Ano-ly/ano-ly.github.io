@@ -229,8 +229,9 @@
                 flex-direction: column;
                 padding-left: 1.5rem;
                 padding-right: 1rem;
-                padding-bottom: 0.5rem;
+                padding-bottom: 1.5rem;
                 padding-top: 1.5rem;
+                line-height: 2;
                 font-size: 1rem;
                 font-weight: 200;
                 box-sizing: border-box;
@@ -497,6 +498,10 @@
                     border-radius: 0.2rem;
                     font-size: 0.8rem;
                 }
+                .edu__p, .prj__p, .skl__p, .cnt__p, .exp__p, .edu__item__course,
+                .prj__item__tle, .exp__item__job {
+                    line-height: 1.2;
+                }
             @media only screen and not (max-width: 767px) {
                 .cnt {
                     width: 100%;
@@ -558,7 +563,7 @@
                     font-size: 0.9rem;
                 }
                 .edu__item, .prj__item, .exp__item {
-                    padding: 4rem 6rem 4rem 6rem;
+                    padding: 5rem 6rem 5rem 6rem;
                     font-size: 1.3rem;
                     display: grid;
                     grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
