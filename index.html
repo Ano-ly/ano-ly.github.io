@@ -7,7 +7,7 @@
         <title>My Portfolio</title>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:ital,wght@0,100..900;1,100..900&family=Bungee+Inline&family=Geist+Mono:wght@100..900&family=Jura:wght@300..700&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Saira+Semi+Condensed:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:ital,wght@0,100..900;1,100..900&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Bungee+Inline&family=Geist+Mono:wght@100..900&family=Jura:wght@300..700&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Saira+Semi+Condensed:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
         <style> 
             /* Styling for mobile devices*/
 
@@ -23,13 +23,25 @@
                 overflow-x: hidden;
             }
             a {
-                color: blueviolet;
-                text-decoration: none;
+                color: inherit;
+                text-decoration: underline;
+                text-decoration-color: currentColor;
+                text-decoration-thickness: 1px;
+                text-underline-offset: 0.3em;
+            }
+
+            a[href^="http"]:not(.contact__link)::after {
+                content: "↗";
+                display: inline-block;
+                margin-left: 0.25em;
+                font-size: 0.75em;
+                line-height: 1;
+                vertical-align: 0.1em;
             }
             body {
                 padding: 0.55rem;
                 background-color: black;
-                font-family: "Jura", sans-serif;
+                font-family: "Bricolage Grotesque", sans-serif;
                 font-optical-sizing: auto;
                 font-weight: 400;
                 font-style: normal;
@@ -148,6 +160,7 @@
                 align-items: center;
                 justify-content: center;
                 box-sizing: border-box;
+                min-height: 16rem;
                 padding: 2rem;
                 border-radius: 1rem;
                 text-align: center;
@@ -158,6 +171,7 @@
         
             .intro__info__desc {
                 box-sizing: border-box;
+                min-height: 1.8rem;
                 font-size: 1.2rem;
                 text-overflow: ellipsis;
                 overflow-y: hidden;
@@ -219,12 +233,12 @@
                 padding-bottom: 0.5rem;
                 padding-top: 1.5rem;
                 font-size: 1rem;
-                font-weight: 500;
+                font-weight: 200;
                 box-sizing: border-box;
                 border-width: 0.05rem;
                 border-color: whitesmoke;
                 border-radius: 1.5rem;
-                color: antiquewhite;
+                color: white;
                 background-color: rgb(43, 39, 39);
                 opacity: 0;
                 transform: translateY(3rem);
@@ -266,12 +280,12 @@
             }
             .edu__p, .prj__p, .skl__p, .cnt__p, .exp__p, .edu__item__course,
             .prj__item__tle, .exp__item__job {
-                font-family: "Alumni Sans", sans-serif;
+                font-family: "Bricolage Grotesque", sans-serif;
                 font-optical-sizing: auto;
                 font-weight: 600;
                 font-style: normal;
-                font-size: 3rem;
-                letter-spacing: 0.1rem;
+                font-size: 2.5rem;
+                letter-spacing: 0.02rem;
             }
             .edu__item__course, .prj__item__tle, .exp__item__job {
                 font-size: 2rem;
@@ -281,12 +295,17 @@
                 color: whitesmoke;
             }
             .intro__info__name {
-                font-family: "Alumni Sans", sans-serif;
+                font-family: "Bricolage Grotesque", sans-serif;
                 font-optical-sizing: auto;
-                font-weight: 100;
+                font-weight: 600;
                 font-style: normal;
                 font-size: 1rem;
-                letter-spacing: 0.1rem;
+                letter-spacing: 0.01rem;
+            }
+
+            .edu__p, .prj__p, .skl__p, .cnt__p, .exp__p {
+                font-family: "Bricolage Grotesque", sans-serif;
+                font-optical-sizing: auto;
             }
 
             .edu__p, .prj__p, .skl__p, .cnt__p, .exp__p {
@@ -297,7 +316,7 @@
             .edu__item__school, .prj__item__blog, .exp__item__company {
                 display: flex;
                 box-sizing: border-box;
-                color: hotpink;
+                color: rgb(239, 154, 239);
                 font-size: 1.2rem;
             }
             .edu__item__view, .exp__item__view {
@@ -308,8 +327,9 @@
                 flex-direction: column;
                 gap: 0.1rem;
                 box-sizing: border-box;
+                min-height: 9rem;
                 font-size: 4rem;
-                line-height: 4.5rem;
+                line-height: 4rem;
                 color: white;
                 padding: 0.3rem;
                 text-overflow: ellipsis;
@@ -481,9 +501,13 @@
                 .intro__info {
                     flex: 1 1 50%;
                     width: 50%;
+                    min-height: 12rem;
                     justify-content: left;
                     border-radius: 0.5rem;
                     background: transparent;
+                }
+                .intro__info__name {
+                    min-height: 4.5rem;
                 }
                 .intro__pic {
                     flex: 1 1 50%;
@@ -625,7 +649,6 @@ design, and data structures.
                     <div class="prj__item__icon">
                         <img src="GenBBS logo.jpeg" class="prj__item__icon__img">
                     </div>
-                    <div class="prj__item__role">Developed for <a href="https://pearlarmour.com/">Pearl Armour Consulting</a></div>
                     <div class="prj__item__tch">Technologies Used: Python, Openpyxl, Pandas, PyQt, Pyinstaller, Innosetup</div>
                     <div class="prj__item__logo">
                         <img src="PyQt Logo.jpeg" class="prj__item__logo__img">
@@ -634,6 +657,7 @@ design, and data structures.
                         <img src="Innosetup Icon.jpeg" class="prj__item__logo__img">
                         <img src="pythonicon.webp" class="prj__item__logo__img">
                     </div>
+                    <div class="prj__item__role">Developed for <a href="https://pearlarmour.com/">Pearl Armour Consulting</a></div>
                     <div class="prj__item__git">
                         <a href="https://github.com/Ano-ly/GenBBS">Github Repo</a>
                     </div>
@@ -645,12 +669,12 @@ design, and data structures.
                     <div class="prj__item__icon">
                         <img src="Cafe Logo.jpeg" class="prj__item__icon__img">
                     </div>
-                    <div class="prj__item__role"><a href="https://wchl25.worldcomputer.com/">WCHL Hackathon</a> <br/>Role: Backend Developer</div>
                     <div class="prj__item__tch">Technologies Used: Motoko, ICP</div>
                     <div class="prj__item__logo">
                         <img src="motokoicon.jpg" class="prj__item__logo__img">
                         <img src="icpicon.jpg" class="prj__item__logo__img">
                     </div>
+                    <div class="prj__item__role"><a href="https://wchl25.worldcomputer.com/">WCHL Hackathon</a> <br/>Role: Backend Developer</div>
                     <div class="prj__item__git">
                         <a href="https://github.com/JohnBenJB/Cafe">Github Repo</a>
                     </div>
