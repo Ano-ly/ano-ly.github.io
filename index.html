@@ -8,16 +8,12 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:ital,wght@0,100..900;1,100..900&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Bungee+Inline&family=Geist+Mono:wght@100..900&family=Jura:wght@300..700&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Saira+Semi+Condensed:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.css">
         <style> 
             /* Styling for mobile devices*/
 
-            html {
-                scroll-behavior: smooth;
-                -webkit-overflow-scrolling: touch;
-            }
-
             html, body {
-                height: 100vh;
+                min-height: 100%;
                 max-width: 200vw;
                 font-size: 16px;
                 overflow-x: hidden;
@@ -263,10 +259,6 @@
             }
 
             @media (prefers-reduced-motion: reduce) {
-                html {
-                    scroll-behavior: auto;
-                }
-
                 .edu__item, .prj__item, .exp__item {
                     opacity: 1;
                     transform: none;
@@ -955,8 +947,89 @@ design, and data structures.
                 <p>Phone Number: +234 902 189 6581</p>
             </div>
         </main>
-    </body>
+        <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js"></script>
     <script>
+        const lenisConfig = {
+            duration: 1.2,
+            easing: time => Math.min(1, 1.001 - Math.pow(2, -10 * time)),
+            smoothWheel: true,
+            syncTouch: false,
+            wheelMultiplier: 1,
+            touchMultiplier: 1
+        };
+
+        const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let lenis = null;
+        let lenisRafId = null;
+
+        const lenisRaf = time => {
+            if (!lenis) return;
+            lenis.raf(time);
+            lenisRafId = requestAnimationFrame(lenisRaf);
+        };
+
+        const getHashTarget = hash => {
+            if (!hash || hash === '#') return null;
+            let id = hash.slice(1);
+            try {
+                id = decodeURIComponent(id);
+            } catch {}
+            return document.getElementById(id);
+        };
+
+        const scrollToHash = hash => {
+            const target = getHashTarget(hash);
+            if (!lenis || !target) return false;
+            lenis.scrollTo(target, {
+                duration: lenisConfig.duration,
+                easing: lenisConfig.easing
+            });
+            return true;
+        };
+
+        document.addEventListener('click', event => {
+            if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            if (!(event.target instanceof Element)) return;
+
+            const anchor = event.target.closest('a[href^="#"]');
+            if (!anchor || !getHashTarget(anchor.hash)) return;
+
+            event.preventDefault();
+            if (window.location.hash !== anchor.hash) {
+                window.history.pushState(null, '', anchor.hash);
+            }
+            scrollToHash(anchor.hash);
+        });
+
+        window.addEventListener('popstate', () => {
+            if (lenis && window.location.hash) scrollToHash(window.location.hash);
+        });
+
+        const syncLenisWithMotionPreference = () => {
+            if (reducedMotionQuery.matches || typeof window.Lenis !== 'function') {
+                if (lenis) {
+                    lenis.destroy();
+                    lenis = null;
+                }
+                if (lenisRafId !== null) {
+                    cancelAnimationFrame(lenisRafId);
+                    lenisRafId = null;
+                }
+                return;
+            }
+
+            if (!lenis) {
+                lenis = new window.Lenis({ ...lenisConfig, respectReducedMotion: true });
+                lenisRafId = requestAnimationFrame(lenisRaf);
+                if (window.location.hash) {
+                    requestAnimationFrame(() => scrollToHash(window.location.hash));
+                }
+            }
+        };
+
+        syncLenisWithMotionPreference();
+        reducedMotionQuery.addEventListener('change', syncLenisWithMotionPreference);
+
         const skillsContainer = document.querySelector('.skl');
         const portfolioItemLayout = window.matchMedia('(min-width: 768px)');
         const itemCards = [...document.querySelectorAll('.edu__item, .prj__item, .exp__item')];
@@ -1371,6 +1444,7 @@ design, and data structures.
         }
         setInterval(createIntroParticle, 350);
     </script>
+    </body>
 </html>
 
 
