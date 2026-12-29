@@ -402,97 +402,124 @@
 
             .skl__p {
                 position: absolute;
-                top: 2.5rem;
-                left: 2.5rem;
+                top: 3rem;
+                left: 3rem;
                 z-index: 2;
                 margin: 0;
             }
 
             .skl__lang {
-                position: absolute;
-                font-family: "Geist Mono", monospace;
-                font-optical-sizing: auto;
-                font-weight: 200;
-                font-style: normal;
-                font-size: 0.7rem;
-                left: 0;
-                top: 0;
-                z-index: 1;
-                display: flex;
-                align-items: center;
-                gap: 0.45rem;
-                width: max-content;
-                box-sizing: border-box;
-                padding: 0.5rem 0.8rem;
-                border-radius: 0.3rem;
-                background-color: rgb(38, 35, 35);
-                color: whitesmoke;
-                transform: translate3d(var(--x, 0px), var(--y, 0px), 0);
-                will-change: transform;
-            }
-
-            .skl__lang__icon {
-                flex: 0 0 1.25rem;
-                width: 1rem;
-                height: 1rem;
-                object-fit: contain;
-                border-radius: 0.15rem;
-                pointer-events: none;
-            }
-
-            .skl__lang__text {
-                line-height: 1;
-                white-space: nowrap;
-            }
-
-            @media (prefers-reduced-motion: reduce) {
-                .skl__lang {
-                    transition: none;
+                    position: absolute;
+                    left: 0;
+                    top: 0;
+                    z-index: 1;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 0.25rem;
+                    width: clamp(4.75rem, 6.5vw, 6.5rem);
+                    height: clamp(4.75rem, 6.5vw, 6.5rem);
+                    box-sizing: border-box;
+                    padding: 0.4rem;
+                    border: 1px solid rgba(245, 245, 245, 0.8);
+                    border-radius: 50%;
+                    background-color: rgb(38, 35, 35);
+                    color: whitesmoke;
+                    font-family: "Geist Mono", monospace;
+                    font-optical-sizing: auto;
+                    font-weight: 200;
+                    font-style: normal;
+                    font-size: 0.7rem;
+                    text-align: center;
+                    transform: translate3d(var(--x, 0px), var(--y, 0px), 0);
+                    will-change: transform;
                 }
-            }
-            .val {
-                display: flex;
-                flex-direction: column;
-                gap: 1rem;
-                color: antiquewhite;
-                max-width: 100%;
-                padding-bottom: 0.5rem;
-                padding-top: 1.5rem;
-            }
-            .val__tro {
-                padding-left: 1rem;
-            }
-            .val__vals {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: 1.5rem;
-                background-color: rgb(24, 22, 22);
-                padding: 2rem;
-                padding-top: 4rem;
-                padding-bottom: 1.5rem;
-            border: 0.5px solid rgb(255, 255, 255);
-                border-radius: 1.5rem;
-                background-color: rgb(255, 255, 255, 0.1);
-                box-shadow: inset 0.125rem 0.125rem 2rem rgba(241, 241, 235, 0.2);
-                transition: padding-top 1s;
-            }
-            .val__vals__vl {
-                display: flex;
-                flex-direction: column;
-                padding: 1rem;
-                text-align: center;
-                text-overflow: clip;
-                border: 0.1rem solid white;
-                border-radius: 0.2rem;
-                font-size: 0.8rem;
-            }
 
-            /* For larger screens*/
-            @media only screen and not (max-width:767px) {
+                .skl__lang__icon {
+                    flex: 0 0 1.25rem;
+                    width: 1.25rem;
+                    height: 1.25rem;
+                    object-fit: contain;
+                    border-radius: 0.15rem;
+                    pointer-events: none;
+                }
+
+                .skl__lang__text {
+                    max-width: 100%;
+                    line-height: 1.05;
+                    overflow-wrap: anywhere;
+                }
+
+                @media only screen and (max-width: 767px) {
+                    .skl {
+                        height: 38rem;
+                    }
+
+                    .skl__lang {
+                        width: clamp(4.25rem, 19vw, 5rem);
+                        height: clamp(4.25rem, 19vw, 5rem);
+                        font-size: 0.65rem;
+                    }
+                }
+
+                @media (prefers-reduced-motion: reduce) {
+                    .skl__lang {
+                        transition: none;
+                    }
+                }
+
+                .val {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 1rem;
+                    color: antiquewhite;
+                    max-width: 100%;
+                    padding-bottom: 0.5rem;
+                    padding-top: 1.5rem;
+                }
+
+                .val__tro {
+                    padding-left: 1rem;
+                }
+
+                .val__vals {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 1.5rem;
+                    padding: 2rem;
+                    padding-top: 4rem;
+                    padding-bottom: 1.5rem;
+                    border: 0.5px solid rgb(255, 255, 255);
+                    border-radius: 1.5rem;
+                    background-color: rgb(255, 255, 255, 0.1);
+                    box-shadow: inset 0.125rem 0.125rem 2rem rgba(241, 241, 235, 0.2);
+                    transition: padding-top 1s;
+                }
+
+                .val__vals__vl {
+                    display: flex;
+                    flex-direction: column;
+                    padding: 1rem;
+                    text-align: center;
+                    text-overflow: clip;
+                    border: 0.1rem solid white;
+                    border-radius: 0.2rem;
+                    font-size: 0.8rem;
+                }
+            @media only screen and not (max-width: 767px) {
                 .cnt {
                     width: 100%;
                     font-size: 0.8rem;
                 } 
+                .skl__p {
+                    top: 4rem;
+                    left: 4rem;
+                }
+                /* .edu, .exp, .prj {
+                    padding: 4rem;
+                    padding-left: 2rem;
+                } */
                 .intro {
                     flex-direction: row;
                     width: 100%;
@@ -888,108 +915,172 @@ design, and data structures.
             element,
             index,
             phase: Math.random() * Math.PI * 2,
-            anchorX: 0,
-            anchorY: 0,
             x: 0,
-            y: 0
+            y: 0,
+            vx: 0,
+            vy: 0
         }));
 
-        const positionSkills = () => {
-            const width = skillsContainer.clientWidth;
-            const height = skillsContainer.clientHeight;
-            const columns = width >= 768 ? 6 : 3;
-            const rows = Math.ceil(skills.length / columns);
-            const sidePadding = width < 480 ? 24 : 56;
-            const topPadding = 150;
-            const bottomPadding = 40;
-            const columnSpacing = (width - sidePadding * 2) / (columns - 1);
-            const rowSpacing = (height - topPadding - bottomPadding) / (rows - 1);
+            let skillsPositioned = false;
 
-            skills.forEach((skill, index) => {
-                const column = index % columns;
-                const row = Math.floor(index / columns);
+            const getSkillBounds = skill => {
+                const containerRect = skillsContainer.getBoundingClientRect();
+                const titleRect = skillsContainer.querySelector('.skl__p').getBoundingClientRect();
+                const padding = 16;
 
-                skill.anchorX = sidePadding + column * columnSpacing;
-                skill.anchorY = topPadding + row * rowSpacing;
+                return {
+                    minX: padding,
+                    maxX: skillsContainer.clientWidth - skill.element.offsetWidth - padding,
+                    minY: Math.max(padding, titleRect.bottom - containerRect.top + 24),
+                    maxY: skillsContainer.clientHeight - skill.element.offsetHeight - padding
+                };
+            };
 
-                if (skill.x === 0 && skill.y === 0) {
-                    skill.x = skill.anchorX - skill.element.offsetWidth / 2;
-                    skill.y = skill.anchorY - skill.element.offsetHeight / 2;
+            const positionSkills = () => {
+                const placedSkills = [];
+
+                for (const skill of skills) {
+                    const bounds = getSkillBounds(skill);
+                    const width = skill.element.offsetWidth;
+                    const height = skill.element.offsetHeight;
+
+                    if (skillsPositioned) {
+                        skill.x = Math.max(bounds.minX, Math.min(skill.x, bounds.maxX));
+                        skill.y = Math.max(bounds.minY, Math.min(skill.y, bounds.maxY));
+                        continue;
+                    }
+
+                    let bestPosition = null;
+                    let bestClearance = -Infinity;
+
+                    for (let attempt = 0; attempt < 160; attempt++) {
+                        const candidateX = bounds.minX + Math.random() * Math.max(0, bounds.maxX - bounds.minX);
+                        const candidateY = bounds.minY + Math.random() * Math.max(0, bounds.maxY - bounds.minY);
+                        let nearestClearance = Infinity;
+
+                        for (const other of placedSkills) {
+                            const requiredDistance = (width + other.element.offsetWidth) / 2 + 12;
+                            const distance = Math.hypot(
+                                candidateX + width / 2 - other.x - other.element.offsetWidth / 2,
+                                candidateY + height / 2 - other.y - other.element.offsetHeight / 2
+                            );
+                            nearestClearance = Math.min(nearestClearance, distance - requiredDistance);
+                        }
+
+                        if (nearestClearance > bestClearance) {
+                            bestClearance = nearestClearance;
+                            bestPosition = { x: candidateX, y: candidateY };
+                        }
+
+                        if (nearestClearance >= 0) break;
+                    }
+
+                    skill.x = bestPosition.x;
+                    skill.y = bestPosition.y;
+                    skill.vx = (Math.random() - 0.5) * 0.16;
+                    skill.vy = (Math.random() - 0.5) * 0.16;
+                    placedSkills.push(skill);
                 }
+
+                skillsPositioned = true;
+            };
+
+            positionSkills();
+            window.addEventListener('resize', positionSkills);
+
+            let cursorX = 0;
+            let cursorY = 0;
+            let cursorInside = false;
+            let lastFrameTime = performance.now();
+
+            skillsContainer.addEventListener('pointermove', event => {
+                const rect = skillsContainer.getBoundingClientRect();
+                cursorX = event.clientX - rect.left;
+                cursorY = event.clientY - rect.top;
+                cursorInside = true;
             });
-        };
 
-        positionSkills();
-        window.addEventListener('resize', positionSkills);
-
-        let cursorX = 0.5;
-        let cursorY = 0.5;
-        let cursorInside = false;
-
-        skillsContainer.addEventListener('pointermove', event => {
-            const rect = skillsContainer.getBoundingClientRect();
-            cursorX = (event.clientX - rect.left) / rect.width;
-            cursorY = (event.clientY - rect.top) / rect.height;
-            cursorInside = true;
-        });
-
-        skillsContainer.addEventListener('pointerleave', () => {
-            cursorInside = false;
-        });
-
-        function animateSkills(time) {
-            const boundsWidth = skillsContainer.clientWidth;
-
-            const cursorOffsetX = cursorInside ? (cursorX - 0.5) * 18 : 0;
-            const cursorOffsetY = cursorInside ? (cursorY - 0.5) * 12 : 0;
-
-            skills.forEach((skill, index) => {
-                const column = index % 3;
-                const width = skill.element.offsetWidth;
-                const height = skill.element.offsetHeight;
-
-                const breathingX = Math.sin(time * 0.0007 + skill.phase) * 7;
-                const breathingY = Math.cos(time * 0.00055 + skill.phase) * 9;
-
-                const localCursorX = cursorOffsetX * (0.55 + (column === 1 || column === 4 ? 0.15 : 0));
-                const targetCenterX = skill.anchorX + breathingX + localCursorX;
-                const targetCenterY = skill.anchorY + breathingY + cursorOffsetY;
-
-                const targetX = targetCenterX - width / 2;
-                const targetY = targetCenterY - height / 2;
-
-                skill.x += (targetX - skill.x) * 0.035;
-                skill.y += (targetY - skill.y) * 0.035;
-
-                const containerPadding = 16;
-                const minimumX = containerPadding;
-                const maximumX = boundsWidth - width - containerPadding;
-                const minimumY = 120;
-                const maximumY = skillsContainer.clientHeight - height - containerPadding;
-
-                skill.x = Math.max(minimumX, Math.min(skill.x, maximumX));
-                skill.y = Math.max(minimumY, Math.min(skill.y, maximumY));
-
-                skill.element.style.setProperty('--x', `${skill.x}px`);
-                skill.element.style.setProperty('--y', `${skill.y}px`);
+            skillsContainer.addEventListener('pointerleave', () => {
+                cursorInside = false;
             });
+
+            function animateSkills(time) {
+                const frameScale = Math.min((time - lastFrameTime) / 16.667, 2);
+                lastFrameTime = time;
+
+                skills.forEach((skill, index) => {
+                    const width = skill.element.offsetWidth;
+                    const height = skill.element.offsetHeight;
+                    const centerX = skill.x + width / 2;
+                    const centerY = skill.y + height / 2;
+
+                    skill.vx += Math.cos(time * 0.00022 + skill.phase) * 0.0012 * frameScale;
+                    skill.vy += Math.sin(time * 0.00019 + skill.phase) * 0.0012 * frameScale;
+
+                    if (cursorInside) {
+                        const dx = centerX - cursorX;
+                        const dy = centerY - cursorY;
+                        const distance = Math.hypot(dx, dy) || 1;
+
+                        if (distance < 190) {
+                            const force = (190 - distance) / 190;
+                            skill.vx += (dx / distance) * force * 0.035 * frameScale;
+                            skill.vy += (dy / distance) * force * 0.035 * frameScale;
+                        }
+                    }
+
+                    for (let otherIndex = index + 1; otherIndex < skills.length; otherIndex++) {
+                        const other = skills[otherIndex];
+                        const otherWidth = other.element.offsetWidth;
+                        const otherHeight = other.element.offsetHeight;
+                        const dx = other.x + otherWidth / 2 - centerX;
+                        const dy = other.y + otherHeight / 2 - centerY;
+                        const distance = Math.hypot(dx, dy) || 1;
+                        const requiredDistance = (width + otherWidth) / 2 + 12;
+
+                        if (distance < requiredDistance) {
+                            const force = (requiredDistance - distance) / requiredDistance * 0.012 * frameScale;
+                            skill.vx -= (dx / distance) * force;
+                            skill.vy -= (dy / distance) * force;
+                            other.vx += (dx / distance) * force;
+                            other.vy += (dy / distance) * force;
+                        }
+                    }
+
+                    const damping = Math.pow(0.985, frameScale);
+                    skill.vx *= damping;
+                    skill.vy *= damping;
+                    skill.vx = Math.max(-0.65, Math.min(0.65, skill.vx));
+                    skill.vy = Math.max(-0.65, Math.min(0.65, skill.vy));
+                    skill.x += skill.vx * frameScale;
+                    skill.y += skill.vy * frameScale;
+
+                    const bounds = getSkillBounds(skill);
+
+                    if (skill.x < bounds.minX) {
+                        skill.x = bounds.minX;
+                        skill.vx = Math.abs(skill.vx) * 0.55;
+                    } else if (skill.x > bounds.maxX) {
+                        skill.x = bounds.maxX;
+                        skill.vx = -Math.abs(skill.vx) * 0.55;
+                    }
+
+                    if (skill.y < bounds.minY) {
+                        skill.y = bounds.minY;
+                        skill.vy = Math.abs(skill.vy) * 0.55;
+                    } else if (skill.y > bounds.maxY) {
+                        skill.y = bounds.maxY;
+                        skill.vy = -Math.abs(skill.vy) * 0.55;
+                    }
+
+                    skill.element.style.setProperty('--x', `${skill.x}px`);
+                    skill.element.style.setProperty('--y', `${skill.y}px`);
+                });
+
+                requestAnimationFrame(animateSkills);
+            }
 
             requestAnimationFrame(animateSkills);
-        }
-
-        requestAnimationFrame(animateSkills);    
-        const observediv = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.paddingTop = "2rem";
-                } else {
-                    entry.target.style.paddingTop = "7rem";
-                }
-            });
-        });
-        document.querySelectorAll('.prj, .edu').forEach(element => {
-            observediv.observe(element);
-        });
 
         const portfolioItems = document.querySelectorAll('.edu__item, .prj__item, .exp__item');
         const itemObserver = new IntersectionObserver(entries => {
