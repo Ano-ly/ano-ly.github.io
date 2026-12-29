@@ -324,9 +324,6 @@
                 font-size: 0.9rem;
             }
             .intro__info__name {
-                display: flex;
-                flex-direction: column;
-                gap: 0.1rem;
                 box-sizing: border-box;
                 min-height: 9rem;
                 font-size: 4rem;
@@ -518,21 +515,31 @@
                     gap: 0;
                 }
                 .intro__info {
-                    flex: 1 1 50%;
+                    display: flex;
+                    flex-direction: column;
+                    box-sizing: border-box;
+                    min-height: 27rem;
+                    padding: 2rem;
+                    border-radius: 1rem;
+                    text-align: left;
+                    color: white;
+                    z-index: 100000;  
+                    background-color: rgb(31, 28, 28, 0.1);
                     width: 50%;
-                    min-height: 12rem;
-                    justify-content: left;
+                    justify-content: center;
+                    align-items: flex-start;
                     border-radius: 0.5rem;
                     background: transparent;
                 }
                 .intro__info__name {
                     min-height: 4.5rem;
+                    text-align: left;
                 }
                 .intro__info__desc {
-                    font-size: 2rem;
+                    font-size: 1.8rem;
+                    text-align: left;
                 }
                 .intro__pic {
-                    flex: 1 1 50%;
                     height: 32rem;
                     width: 50%;
                     min-width: 0;
