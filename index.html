@@ -288,6 +288,11 @@
                 font-size: 2rem;
                 letter-spacing: 0.02rem;
             }
+            .cnt__p {
+                font-size: 1.5rem;
+                font-weight: 400;
+                color: whitesmoke;
+            }
             .edu__item__course, .prj__item__tle, .exp__item__job {
                 font-size: 2rem;
                 font-weight: 250;
@@ -499,6 +504,17 @@
                 .prj__item__tle, .exp__item__job {
                     line-height: 1.2;
                 }
+                .brick-text {
+                    font-size: clamp(3rem, 12vw, 9rem);
+                    font-weight: 900;
+                    line-height: 1;
+                    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='40'%3E%3Crect width='60' height='40' fill='%23666666'/%3E%3Cpath d='M0 0H60M0 20H60M0 40H60M30 0V20M0 20V40M60 20V40' stroke='%23e6d5c3' stroke-width='3'/%3E%3C/svg%3E");
+                    background-size: 16px 14px;
+                    -webkit-background-clip: text;
+                    background-clip: text;
+                    color: transparent;
+                }
+
             @media only screen and not (max-width: 767px) {
                 .cnt {
                     width: 100%;
@@ -571,6 +587,9 @@
                 }
                 .edu__p, .prj__p, .skl__p, .exp__p {
                     padding-left: 3rem;
+                }
+                .edu__item__view {
+                    margin-top: 4rem;
                 }
                 .edu__item, .prj__item, .exp__item {
                     padding: 5rem 6rem 5rem 6rem;
@@ -936,7 +955,7 @@ design, and data structures.
                 <div class="skl__lang">NodeJS</div>
             </div>
             <div class="cnt">
-                <p class="cnt__p">Got something you'd like to build?<br/>Reach out to me.</p>
+                <p class="cnt__p brick-text">Got something you'd like to build?<br/>Reach out to me.</p>
                 <div class="contact">
                     <div class="contact__lkd">
                         <a class="contact__link" href="https://www.linkedin.com/in/amarachiuvere"><img src="LinkedIcon.png" class="contact__icon"></a>
