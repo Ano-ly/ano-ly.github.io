@@ -584,18 +584,52 @@
                 }
                 .edu__item, .prj__item, .exp__item {
                     padding: 4rem;
+                    display: grid;
+                    grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.5fr);
+                    align-items: stretch;
+                    column-gap: 3rem;
+                    min-height: 30rem;
+                }
+                .portfolio-item__content {
+                    grid-column: 1;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    min-width: 0;
+                }
+                .edu__item > .edu__item__cert,
+                .prj__item > .prj__item__icon,
+                .exp__item > .exp__item__cert {
+                    grid-column: 2;
+                    grid-row: 1;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 100%;
+                    min-width: 0;
+                    min-height: 0;
+                    padding: 0;
+                }            
+                .edu__item__cert, .prj__item__icon, .exp__item__cert{
+                    border: none;
+                }
+                .edu__item__cert__img,
+                .prj__item__icon__img,
+                .exp__item__cert__img {
+                    width: 100%;
+                    max-width: 100%;
+                    height: auto;
+                    max-height: 26rem;
+                    object-fit: cover;
                 }
                 .cnt {
-                    border-radius: 3rem;
+                    border-radius: 4rem;
                 }
                 .edu__p, .prj__p, .skl__p, .cnt__p, .exp__p {
                     font-size: 3rem;
                 }
                 .edu__item__course, .prj__item__tle, .exp__item__job {
                     font-size: 2rem;
-                }
-                .edu__item__cert__img {
-                    width: 30rem;
                 }
                 .intro__info__name {
                     font-size: 4rem;
@@ -795,7 +829,7 @@ design, and data structures.
                     <div class="prj__item__icon">
                         <img src="votesecureimg.png" class="prj__item__icon__img">
                     </div>
-                    <div class="prj__item__role">Role: Back-End Developer <i>(in progress)</i></div>
+                    <div class="prj__item__role">Role: Back-End Developer</div>
                     <div class="prj__item__tch">Technologies Used: Motoko, ICP</div>
                     <div class="prj__item__logo">
                         <img src="motokoicon.jpg" class="prj__item__logo__img">
@@ -910,6 +944,52 @@ design, and data structures.
     </body>
     <script>
         const skillsContainer = document.querySelector('.skl');
+        const portfolioItemLayout = window.matchMedia('(min-width: 768px)');
+        const itemCards = [...document.querySelectorAll('.edu__item, .prj__item, .exp__item')];
+
+        const updatePortfolioItemLayout = () => {
+            for (const item of itemCards) {
+                const content = [...item.children].find(child => child.classList.contains('portfolio-item__content'));
+                const media = [...item.children].find(child =>
+                    child.classList.contains('edu__item__cert') ||
+                    child.classList.contains('prj__item__icon') ||
+                    child.classList.contains('exp__item__cert')
+                );
+
+                if (portfolioItemLayout.matches && !content && media) {
+                    const textColumn = document.createElement('div');
+                    const mediaPlaceholder = document.createComment('media-position');
+                    textColumn.className = 'portfolio-item__content';
+
+                    for (const node of [...item.childNodes]) {
+                        if (node === media) {
+                            textColumn.appendChild(mediaPlaceholder);
+                        } else {
+                            textColumn.appendChild(node);
+                        }
+                    }
+
+                    item.append(textColumn, media);
+                } else if (!portfolioItemLayout.matches && content) {
+                    const mediaPlaceholder = [...content.childNodes].find(node => node.nodeType === Node.COMMENT_NODE);
+
+                    while (content.firstChild) {
+                        const node = content.firstChild;
+                        if (node === mediaPlaceholder) {
+                            item.insertBefore(media, content);
+                            content.removeChild(node);
+                        } else {
+                            item.insertBefore(node, content);
+                        }
+                    }
+
+                    item.removeChild(content);
+                }
+            }
+        };
+
+        updatePortfolioItemLayout();
+        portfolioItemLayout.addEventListener('change', updatePortfolioItemLayout);
         const skillElements = [...document.querySelectorAll('.skl__lang')];
 
         const skillIconSources = {
