@@ -771,10 +771,16 @@
                 position: absolute;
                 background: var(--particle);
                 border-radius: 0;
-                opacity: 0.6;
+                opacity: 0.2;
                 pointer-events: none;
                 animation: intro-float 6s ease-in-out infinite;
                 z-index: -1;
+            }
+            .intro > .intro__particle {
+                opacity: 0.6;              
+            }
+            .cnt > .intro__particle {
+                opacity: 0.6;              
             }
             @keyframes intro-float {
                 0%, 100% { transform: translateY(0px) rotate(0deg); }
