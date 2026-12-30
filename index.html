@@ -678,45 +678,50 @@
                     margin-top: 4rem;
                 }
                 .edu__item, .prj__item, .exp__item {
-                    padding: 5rem 6rem 5rem 6rem;
+                    /* padding: 5rem 6rem 5rem 6rem; */
+                    padding: 0;
                     font-size: 1.3rem;
                     display: grid;
                     grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
                     align-items: stretch;
                     column-gap: 5rem;
-                    min-height: 30rem;
+                    min-height: fit-content;
+                    overflow: hidden;
                 }
                 .portfolio-item__content {
                     grid-column: 1;
                     display: flex;
                     flex-direction: column;
                     align-items: flex-start;
+                    padding: 4rem;
                     min-width: 0;
                 }
                 .edu__item > .edu__item__cert,
                 .prj__item > .prj__item__icon,
                 .exp__item > .exp__item__cert {
+                    position: relative;
                     grid-column: 2;
                     grid-row: 1;
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    width: 100%;
-                    min-width: 0;
-                    min-height: 0;
+                    min-width: 100%;
                     padding: 0;
-                }            
-                .edu__item__cert, .prj__item__icon, .exp__item__cert{
+                    overflow: hidden;
                     border: none;
-                }
+                    border-radius: 0;
+                    object-fit: cover;
+                }                      
                 .edu__item__cert__img,
                 .prj__item__icon__img,
                 .exp__item__cert__img {
+                    position: absolute;
                     width: 100%;
-                    max-width: 100%;
-                    height: auto;
-                    max-height: 26rem;
+                    min-height: 100%;
+                    /* max-height: 26rem; */
                     object-fit: cover;
+                    border: none;
+                    border-radius: 0;
                 }
                 .cnt {
                     border-radius: 1.5rem;
