@@ -596,6 +596,11 @@
                     background-clip: text;
                     color: transparent;
                 }
+                .intro, .exp, .prj, .edu, .skl, .cnt {
+                    position: relative;
+                    overflow: hidden;
+                    isolation: isolate;      /* keeps particles inside the container's own layer */
+                }
 
             @media only screen and not (max-width: 767px) {
                 .cnt {
@@ -769,6 +774,7 @@
                 opacity: 0.6;
                 pointer-events: none;
                 animation: intro-float 6s ease-in-out infinite;
+                z-index: -1;
             }
             @keyframes intro-float {
                 0%, 100% { transform: translateY(0px) rotate(0deg); }
@@ -1608,10 +1614,20 @@ design, and data structures.
             }, 400);
         });
 
-        // Floating particles animation for .intro
-        function createIntroParticle() {
-            const intro = document.querySelector('.intro');
-            if (!intro) return;
+        // Floating particles for every section
+        const particleContainers = [...document.querySelectorAll('.intro, .exp, .prj, .edu, .skl, .cnt')];
+        const visibleContainers = new Set();
+
+        // only spawn particles in sections currently on screen
+        const particleObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) visibleContainers.add(entry.target);
+                else visibleContainers.delete(entry.target);
+            });
+        });
+        particleContainers.forEach(container => particleObserver.observe(container));
+
+        function createParticle(container) {
             const particle = document.createElement('div');
             particle.className = 'intro__particle';
             particle.style.left = Math.random() * 100 + '%';
@@ -1620,12 +1636,17 @@ design, and data structures.
             particle.style.width = particle.style.height = size + 'px';
             particle.style.animationDuration = (Math.random() * 3 + 2) + 's';
             particle.style.animationDelay = (Math.random() * 2) + 's';
-            intro.appendChild(particle);
-            setTimeout(() => {
-                particle.remove();
-            }, 6000);
+            container.appendChild(particle);
+            setTimeout(() => particle.remove(), 6000);
         }
-        setInterval(createIntroParticle, 350);
+
+        setInterval(() => {
+            visibleContainers.forEach(container => {
+                // taller sections get more particles so the density looks even
+                const count = Math.max(1, Math.round(container.offsetHeight / 700));
+                for (let i = 0; i < count; i++) createParticle(container);
+            });
+        }, 350);
     </script>
         <script>
         /* ---------- Light / dark theme toggle ---------- */
