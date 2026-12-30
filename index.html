@@ -234,7 +234,6 @@
                 flex-direction: row;
                 box-sizing: border-box;    
                 align-items: center;         
-                justify-content: center; 
                 z-index: 100000;  
             }
             .intro__info {
@@ -614,23 +613,23 @@
 
                 .intro {
                     flex-direction: row;
+                    flex: 1 2 auto;
+                    justify-content: flex-start;
                     width: 100%;
-                    gap: 0;
+                    gap: 4rem;
                 }
                 .intro__info {
                     display: flex;
                     flex-direction: column;
                     box-sizing: border-box;
                     min-height: 27rem;
-                    padding: 2rem;
                     border-radius: 1rem;
                     text-align: left;
                     color: var(--text);
                     z-index: 100000;  
                     background-color: var(--intro-info-bg);
-                    width: 50%;
-                    justify-content: center;
-                    align-items: flex-start;
+                    justify-content: flex-end;
+                    align-items: stretch;
                     border-radius: 0.5rem;
                     background: transparent;
                 }
@@ -643,13 +642,13 @@
                     text-align: left;
                 }
                 .intro__pic {
-                    height: 32rem;
-                    width: 50%;
+                    height: 25rem;
                     min-width: 0;
+                    flex-shrink: 0;
                 }
                 .intro__pic__img {
-                    height: 32rem;
-                    width: 32rem;
+                    height: 25rem;
+                    width: 25rem;
                     max-width: 100%;
                     border-radius: 20%;
                     filter: drop-shadow(0 0 1.75rem var(--pic-shadow));
@@ -770,7 +769,7 @@
             .intro__particle {
                 position: absolute;
                 background: var(--particle);
-                border-radius: 0;
+                border-radius: 20%;
                 opacity: 0.2;
                 pointer-events: none;
                 animation: intro-float 6s ease-in-out infinite;
