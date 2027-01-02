@@ -440,6 +440,20 @@
                 -webkit-backdrop-filter: blur(12px);
                 backdrop-filter: blur(12px);
                 box-shadow: var(--toggle-shadow);
+                transition: top 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                            translate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+
+            @media only screen and (min-width: 768px) {
+                .nav[data-open="false"] {
+                    top: 4.5rem;
+                    translate: calc(50vw - 4.25rem) 0;
+                }
+
+                .nav[data-open="true"] {
+                    top: 1rem;
+                    translate: -50% 0;
+                }
             }
 
             /* the links slide in and out */
